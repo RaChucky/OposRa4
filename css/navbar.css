@@ -59,7 +59,7 @@ body:not(.modo-claro) .navbar-superior {
 .contenedor-gato-css {
     width: 42px;                                      /* Ancho exacto del logo */
     height: 42px;                                     /* Alto exacto del logo */
-    background-image: url('assets/img/gatete.png') !important;   /* Ruta imagen gato */
+    background-image: url('../assets/img/gatete.png');   /* Ruta imagen gato */
     background-size: contain;                         /* Ajusta el gato sin deformarlo */
     background-position: center;                      /* Centra la foto en su caja */
     background-repeat: no-repeat;                     /* Evita que se duplique */
