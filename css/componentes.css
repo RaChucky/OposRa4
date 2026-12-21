@@ -1,0 +1,102 @@
+/* ==========================================================================
+   1. COMPONENTES GLOBALES: BOTONES DE INTERFAZ RÁPIDA
+   ========================================================================== */
+
+/* --- 1.1 BOTÓN PRIMARIO (Acciones principales como "Reanudar", "Comenzar") --- */
+.btn-global-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-primario);
+    color: #ffffff !important; /* Texto siempre blanco para contraste premium */
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    /* Sombra equilibrada que usa la sombra mega del sistema para ganar volumen real */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); 
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+                background-color 0.25s ease, 
+                box-shadow 0.25s ease,
+                opacity 0.25s ease;
+}
+
+.btn-global-primario:hover {
+    transform: translateY(-2px); /* Efecto sutil de flotación */
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.25); /* Resplandor de marca controlado */
+    opacity: 0.95;
+}
+
+body:not(.modo-claro) .btn-global-primario:hover {
+    box-shadow: 0 6px 20px rgba(129, 140, 248, 0.35); /* Resplandor adaptado al índigo nocturno */
+}
+
+.btn-global-primario:active {
+    transform: translateY(0); /* Retorno táctil al pulsar */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 1.2 BOTÓN SECUNDARIO (Acciones alternativas o "Ver más") --- */
+.btn-global-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--fondo-superficie-hover);
+    color: var(--texto-principal) !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 12px 24px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+                background-color 0.25s ease, 
+                border-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.btn-global-secundario:hover {
+    background-color: var(--color-primario-brillo);
+    border-color: var(--color-primario);
+    color: var(--color-primario) !important;
+    transform: translateY(-2px);
+}
+
+.btn-global-secundario:active {
+    transform: translateY(0);
+}
+
+/* --- 1.3 BOTÓN DE ACCIÓN DISCRETO (Enlaces estilo botón sin fondo) --- */
+.btn-global-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    color: var(--color-primario);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-global-enlace:hover {
+    background-color: var(--color-primario-brillo);
+}
+
+/* --- 1.4 ESTADOS DE DESACTIVACIÓN (Para cuando no se puede hacer clic) --- */
+.btn-global-primario:disabled,
+.btn-global-secundario:disabled,
+.btn-global-enlace:disabled {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}

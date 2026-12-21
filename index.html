@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OposRa 2026 - Plataforma de Estudios Minimalista</title>
+
+    <link rel="icon" type="icon" href="assets/img/gatete.png">
+    
+    <!-- Vinculación con tu archivo de estilos globales -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/glosario.css">
+</head>
+<body class="modo-claro">
+
+    <!-- ==========================================================================
+         NAVBAR SUPERIOR MINIMALISTA CON MEGA MENÚS
+         ========================================================================== -->
+    <header class="navbar-superior">
+        <div class="navbar-contenedor">
+            
+            <!-- 1. ZONA IZQUIERDA: LOGOTIPO Y MARCA -->
+            <div class="navbar-logo" data-seccion="inicio">
+                <div class="contenedor-gato-css"></div>
+                <span class="texto-logo">OposRa <span class="anho-logo">2026</span></span>
+            </div>
+
+            <!-- 2. ZONA CENTRAL: MENÚ DE NAVEGACIÓN PRINCIPAL -->
+            <nav class="navbar-enlaces">
+                
+                <!-- MENU PRINCIPAL: TEMARIOS -->
+                <div class="menu-item con-mega">
+                    <button class="menu-btn">Temarios <span class="flecha-indicador"></span></button>
+                    
+                    <div class="mega-menu-desplegable">
+                        <div class="mega-menu-interior">
+                            
+                            <!-- Columna Izquierda: Subcategorías con Iconos -->
+                            <div class="mega-menu-pestanas">
+                                <div class="burbuja-deslizable"></div>
+
+                                <button class="pestana-btn activa" data-filtro="comun">
+                                    <img src="assets/iconos/libro.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Común</span>
+                                </button>
+
+                                <button class="pestana-btn" data-filtro="tce">
+                                    <img src="assets/iconos/pulso.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>TCE</span>
+                                </button>
+
+                                <button class="pestana-btn" data-filtro="celador">
+                                    <img src="assets/iconos/grupo.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Celador</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Separador vertical sutil -->
+                            <div class="mega-menu-divisor"></div>
+                            
+                            <!-- Columna Derecha: Rejilla de bloques individuales (Temarios) -->
+                            <div class="mega-menu-contenido">
+                                <div id="bloque-comun" class="bloque-temas-categoria activo"></div>
+                                <div id="bloque-tce" class="bloque-temas-categoria" style="display: none;"></div>
+                                <div id="bloque-celador" class="bloque-temas-categoria" style="display: none;"></div>
+                            </div>
+                             
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENU PRINCIPAL: RECURSOS -->
+                <div class="menu-item con-mega">
+                    <button class="menu-btn">Recursos <span class="flecha-indicador"></span></button>
+                    
+                    <div class="mega-menu-desplegable">
+                        <div class="mega-menu-interior">
+                            
+                            <!-- Columna Izquierda: Subcategorías con Iconos -->
+                            <div class="mega-menu-pestanas">
+                                <div class="burbuja-deslizable"></div>
+
+                                <button class="pestana-btn activa" data-filtro="legislacion">
+                                    <img src="assets/iconos/balanza.png" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Legislación</span>
+                                </button>
+
+                                <button class="pestana-btn" data-filtro="especificos">
+                                    <img src="assets/iconos/botiquin.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Específicos</span>
+                                </button>
+                                
+                                <button class="pestana-btn" data-filtro="datos">
+                                    <img src="assets/iconos/datos.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Datos</span>
+                                </button>
+
+                                <button class="pestana-btn" data-filtro="glosario">
+                                    <img src="assets/iconos/libroAbierto.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Glosario</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Separador vertical sutil -->
+                            <div class="mega-menu-divisor"></div>
+                            
+                            <!-- Columna Derecha: Rejilla de bloques individuales (Recursos) -->
+                            <div class="mega-menu-contenido">
+                                <div id="bloque-legislacion" class="bloque-temas-categoria activo"></div>
+                                <div id="bloque-especificos" class="bloque-temas-categoria" style="display: none;"></div>
+                                <div id="bloque-datos" class="bloque-temas-categoria" style="display: none;"></div>
+                                <div id="bloque-glosario" class="bloque-temas-categoria" style="display: none;"></div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENU PRINCIPAL: TEST -->
+                <div class="menu-item con-mega">
+                    <button class="menu-btn">Tests <span class="flecha-indicador"></span></button>
+                    
+                    <div class="mega-menu-desplegable">
+                        <div class="mega-menu-interior">
+                            
+                            <!-- Columna Izquierda: Subcategorías con Iconos -->
+                            <div class="mega-menu-pestanas">
+                                <div class="burbuja-deslizable"></div>
+
+                                <button class="pestana-btn activa" data-filtro="testcomun">
+                                    <img src="assets/iconos/testcomun.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Común</span>
+                                </button>
+
+                                <button class="pestana-btn" data-filtro="testtce">
+                                    <img src="assets/iconos/testtce.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>TCE</span>
+                                </button>
+                                
+                                <button class="pestana-btn" data-filtro="testcelador">
+                                    <img src="assets/iconos/testcelador.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Celador</span>
+                                </button>
+
+                                <button class="pestana-btn" data-filtro="testenlaces">
+                                    <img src="assets/iconos/link.svg" alt="" class="icono-pestana-img icono-adaptable">
+                                    <span>Enlaces</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Separador vertical sutil -->
+                            <div class="mega-menu-divisor"></div>
+                            
+                            <!-- Columna Derecha: Rejilla de bloques individuales (Recursos) -->
+                            <div class="mega-menu-contenido">
+                                <div id="bloque-testcomun" class="bloque-temas-categoria activo"></div>
+                                <div id="bloque-testtce" class="bloque-temas-categoria" style="display: none;"></div>
+                                <div id="bloque-testcelador" class="bloque-temas-categoria" style="display: none;"></div>
+                                <div id="bloque-testenlaces" class="bloque-temas-categoria" style="display: none;"></div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZONA DE ACCIONES INFERIOR: Solo para móvil (Discreto) -->
+                <div class="item-modo-movil">
+                    <button class="btn-cambio-color-movil btn-accion-tema" aria-label="Cambiar modo de color">
+                        <svg class="svg-modo svg-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                        <svg class="svg-modo svg-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+            </nav>
+
+            <!-- 3. ZONA DERECHA: INTERRUPTORES Y MENÚ HAMBURGUESA -->
+            <div class="navbar-acciones">
+                <button id="btn-tema-color" class="btn-accion-tema" aria-label="Cambiar modo de color">
+                    <svg class="svg-modo svg-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="svg-modo svg-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <button class="btn-hamburguesa" aria-label="Abrir menú de navegación">
+                    <span class="linea-barra"></span>
+                    <span class="linea-barra"></span>
+                    <span class="linea-barra"></span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- CAPA DE ATENUACIÓN DE FONDO (OVERLAY) -->
+    <div id="overlay-pantalla" class="overlay-oscuro"></div>
+
+    <!-- ==========================================================================
+         CONTENEDOR PRINCIPAL
+    ========================================================================== -->
+    <main class="contenedor-principal-app">
+        <div id="content-area" class="zona-inyectable">
+            
+            <!-- CONTENIDO DE BIENVENIDA TEMPORAL -->
+            <div class="cabecera-editorial">
+                <span class="pildora">OposRa v2.0</span>
+                <h1>¡Bienvenido a tu nuevo entorno de estudio!</h1>
+                <p>La estructura base y la navegación inteligente están completamente listas. Pasa el cursor por las opciones superiores para explorar los menús o haz clic en el botón del Sol/Luna para alternar de forma fluida el aspecto visual de la aplicación.</p>
+            
+                <div style="display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
+                    <button class="btn-global-primario">
+                        <span>Reanudar Estudio</span>
+                        <span style="font-size: 1.1rem;">➔</span>
+                    </button>
+                    <button class="btn-global-secundario">
+                        Ver Estadísticas
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+         CARGA DE SCRIPTS: ORDEN CRÍTICO DE DEPENDENCIAS
+         ========================================================================== -->
+    <!-- 1. BASES DE DATOS (Cuelgan los arrays globales en memoria) -->
+    <script src="js/datos/datosTemComun.js"></script>
+    <script src="js/datos/datosTemTce.js"></script>
+    <script src="js/datos/datosTemCelador.js"></script>
+    <script src="js/datos/datosRecLegis.js"></script>
+    <script src="js/datos/datosRecEspecif.js"></script>
+    <script src="js/datos/datosRecDatos.js"></script>
+    <script src="js/datos/datosRecGlosario.js"></script>
+    <script src="js/datos/datosTestComun.js"></script>
+    <script src="js/datos/datosTestTce.js"></script>
+    <script src="js/datos/datosTestCelador.js"></script>
+    <script src="js/datos/datosTestEnlaces.js"></script>
+    <script src="js/bdGlosario/bdGlosarioGeneral.js"></script>
+
+    <!-- 2. MOTOR DE INYECCIÓN (Construye el HTML dinámico) -->
+    <script src="js/motores/motorNavbar.js"></script>
+    <script src="js/motores/motorGlosario.js"></script>
+
+    <!-- 3. INTERFAZ Y EFECTOS ÓPTICOS (Gatete, Menús, Modo Noche y Burbuja) -->
+    <script src="js/main-ui.js"></script>
+
+</body>
+
+</html>

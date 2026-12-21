@@ -1,0 +1,323 @@
+/* ==========================================================================
+   ESTILOS DEL GLOSARIO INTERACTIVO
+   ========================================================================== */
+
+.glosario-contenedor {
+    width: 100%;                   /* Fuerza a mantener siempre el ancho completo */
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: aparecerGlosario 0.25s ease-out;
+}
+
+@keyframes aparecerGlosario {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Cabecera y Barra de Herramientas --- */
+.glosario-cabecera {
+    margin-bottom: 24px;
+}
+
+.glosario-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--fondo-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 28px;
+}
+
+/* --- Barra Superior: Pestañas de Glosarios (Izquierda) + Acciones (Derecha) --- */
+.glosario-barra-superior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.glosario-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.glosario-acciones-derecha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;             /* Empuja siempre el grupo a la derecha incluso si hace salto de línea */
+}
+
+.glosario-pestana-btn,
+.glosario-accion-btn {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--texto-atenuado);
+    background-color: var(--fondo-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.glosario-pestana-btn:hover,
+.glosario-accion-btn:hover {
+    color: var(--texto-principal);
+    border-color: var(--color-primario);
+}
+
+.glosario-pestana-btn.activa {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border-color: var(--color-primario);
+}
+
+/* En modo noche, los fondos índigo y ámbar son luminosos: el texto oscuro da máximo contraste */
+body:not(.modo-claro) .glosario-pestana-btn.activa,
+body:not(.modo-claro) .glosario-accion-btn:hover {
+    color: #0f172a;
+}
+
+.glosario-accion-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Estilo diferenciado en ámbar para los botones de Inicio e Imprimir */
+.glosario-accion-btn {
+    color: var(--color-alerta);
+    background-color: var(--color-alerta-brillo);
+    border-color: rgba(217, 119, 6, 0.25);
+}
+
+body:not(.modo-claro) .glosario-accion-btn {
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.glosario-accion-btn:hover {
+    background-color: var(--color-alerta);
+    color: #ffffff;
+    border-color: var(--color-alerta);
+}
+
+/* Buscador en tiempo real */
+.glosario-buscador-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.glosario-input-busqueda {
+    width: 100%;
+    padding: 6px 8px 6px 42px;
+    font-size: 0.80rem;
+    color: var(--texto-principal);
+    background-color: var(--fondo-app);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glosario-input-busqueda:focus {
+    border-color: var(--color-primario, #3b82f6);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.glosario-icono-lupa {
+    position: absolute;
+    left: 14px;
+    width: 14px;
+    height: 14px;
+    color: var(--texto-atenuado);
+    pointer-events: none;
+}
+
+.glosario-contador {
+    position: absolute;
+    right: 4px;
+    font-size: 0.7rem;
+    color: var(--texto-atenuado);
+    background-color: var(--fondo-superficie);
+    padding: 2px 6px;
+    border-radius: 7px;
+    border: 1px solid var(--color-borde);
+}
+
+/* Barra alfabética A-Z */
+.glosario-abecedario {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-letra-glosario {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    background-color: var(--fondo-app);
+    border: 1px solid var(--color-borde);
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;                    /* Asegura centrado exacto */
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-letra-glosario:hover:not(:disabled) {
+    background-color: var(--fondo-superficie-hover);
+    transform: translateY(-1px);
+}
+
+.btn-letra-glosario.activa {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border-color: var(--color-primario);
+}
+
+/* En modo noche, los fondos índigo y ámbar son luminosos: el texto oscuro da máximo contraste */
+body:not(.modo-claro) .glosario-pestana-btn.activa,
+body:not(.modo-claro) .glosario-accion-btn:hover,
+body:not(.modo-claro) .btn-letra-glosario.activa {
+    color: #0f172a;
+}
+
+.btn-letra-glosario:disabled {
+    opacity: 0.20;
+    cursor: not-allowed;
+}
+
+/* --- Agrupación Tipo Diccionario --- */
+.glosario-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.glosario-grupo-letra {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.glosario-cabecera-letra {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-borde);
+}
+
+.glosario-letra-titulo {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--color-alerta);
+    line-height: 1;
+    margin: 0;
+}
+
+.glosario-letra-contador {
+    position: absolute;
+    right: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--texto-atenuado);
+    background-color: var(--fondo-superficie);
+    border: 1px solid var(--color-borde);
+    padding: 1px 8px;
+    border-radius: 999px;
+}
+
+/* --- Muro Tipo Pinterest (Columnas adaptables a la altura real de cada tarjeta) --- */
+.glosario-grid-grupo {
+    column-count: 2;
+    column-gap: 18px;
+}
+
+/* --- Tarjetas de Términos con relieve sutil --- */
+.glosario-tarjeta {
+    background-color: var(--fondo-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+    padding: 20px;
+    display: inline-block;         /* Necesario para que el navegador respete cada tarjeta entera */
+    width: 100%;                   /* Ocupa todo el ancho de su columna */
+    margin-bottom: 18px;           /* Separación vertical entre tarjetas */
+    break-inside: avoid;           /* Evita que una tarjeta se parta por la mitad entre dos columnas */
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.14); /* Sombra día */
+}
+
+body:not(.modo-claro) .glosario-tarjeta {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.85); /* Sombra noche */
+}
+
+.glosario-termino-titulo {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    margin: 0 0 8px 0;
+    letter-spacing: 0.02em;
+}
+
+/* En modo noche, el término usa el azul índigo brillante */
+body:not(.modo-claro) .glosario-termino-titulo {
+    color: var(--color-primario);
+}
+
+.glosario-definicion {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--texto-atenuado);
+    margin: 0;
+    letter-spacing: 0.01em;
+}
+
+
+/* Imagen condicional */
+.glosario-imagen-wrapper {
+    margin-top: 8px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    background-color: var(--fondo-app);
+}
+
+.glosario-imagen {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    display: block;
+}
+
+.glosario-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--texto-atenuado);
+    background-color: var(--fondo-superficie);
+    border: 1px dashed var(--color-borde);
+    border-radius: 16px;
+}
+
+/* Adaptación responsiva según el ancho de pantalla */
+
+@media (max-width: 600px) {
+    .glosario-grid-grupo {
+        column-count: 1;
+    }
+}

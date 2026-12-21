@@ -1,0 +1,93 @@
+/* ==========================================================================
+   IMPORTACIÓN DIRECTA DE TIPOGRAFÍAS DE GOOGLE FONTS
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* ==========================================================================
+   1. VARIABLES DE COLOR: ARQUITECTURA MODO DÍA / NOCHE
+   ========================================================================== */
+:root {
+    /* --- MODO DÍA (Por defecto al cargar) --- */
+    --fondo-app: #eef2f6;               /* Fondo gris-blanco limpio que descansa la vista */
+    --fondo-superficie: #ffffff;        /* Paneles y navbar en blanco puro */
+    --fondo-superficie-hover: #e2e8f0;  /* Gris claro para los hovers y botones activos */
+    
+    --color-primario: #4f46e5;          /* Índigo oscuro para garantizar buen contraste de lectura */
+    --color-primario-brillo: rgba(79, 70, 229, 0.06); /* Fondo sutil translúcido */
+    
+    --texto-principal: #0f172a;         /* Gris muy oscuro/negro para los textos principales */
+    --texto-atenuado: #64748b;          /* Gris medio para descripciones y datos secundarios */
+    
+    --color-borde: rgba(0, 0, 0, 0.06); /* Bordes sutiles oscuros */
+    --color-borde-foco: rgba(79, 70, 229, 0.3);
+    
+    /* --- COLORES ESPECÍFICOS PARA INTERACCIONES Y TESTS --- */
+    --color-exito: #059669;             /* Verde con contraste para aciertos */
+    --color-error: #dc2626;             /* Rojo con contraste para fallos */
+    --color-alerta: #d97706;            /* Ámbar oscuro/tostado para preguntas en blanco */
+    --color-alerta-brillo: rgba(217, 119, 6, 0.06);
+
+    /* --- EFECTOS PREMIUM --- */
+    --sombra-mega: 0 20px 40px -15px rgba(15, 23, 42, 0.08); /* Sombra suave para modo claro */
+    --efecto-cristal: blur(12px);       /* Desenfoque de fondo para el acabado traslúcido */
+}
+
+/* --- MODO NOCHE (Se activa automáticamente al quitar o cambiar la clase vía JS) --- */
+body:not(.modo-claro) {
+    --fondo-app: #0f172a;               /* Azul pizarra profundo para el fondo general */
+    --fondo-superficie: #1e293b;        /* Navbar, tarjetas y paneles flotantes */
+    --fondo-superficie-hover: #334155;  /* Al pasar el cursor por botones o pestañas */
+    
+    --color-primario: #818cf8;          /* Índigo brillante para resaltar */
+    --color-primario-brillo: rgba(129, 140, 248, 0.12);
+    
+    --texto-principal: #f8fafc;         /* Blanco puro para una lectura ultra cómoda */
+    --texto-atenuado: #94a3b8;          /* Gris azulado para datos secundarios */
+    
+    --color-borde: rgba(255, 255, 255, 0.08); /* Bordes finos y elegantes nocturnos */
+    --color-borde-foco: rgba(129, 140, 248, 0.4);
+    
+    --color-exito: #10b981;             /* Verde esmeralda brillante */
+    --color-error: #ef4444;             /* Rojo intenso */
+    --color-alerta: #f59e0b;            /* Ámbar brillante */
+    --color-alerta-brillo: rgba(245, 158, 11, 0.12); 
+
+    --sombra-mega: 0 20px 40px -15px rgba(0, 0, 0, 0.5); /* Sombra profunda nocturna */
+}
+
+/* ==========================================================================
+   CLASE GLOBAL: INVERSIÓN DE ICONOS EN MODO NOCHE
+   ========================================================================== */
+body:not(.modo-claro) .icono-adaptable {
+    filter: invert(1) brightness(1.8);
+}
+
+/* ==========================================================================
+   2. RESET BASE Y TIPOGRAFÍA UNIFICADA
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--fondo-app);
+    color: var(--texto-principal);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: clip; 
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Forzamos a que todos los botones, enlaces y campos de texto usen Poppins */
+button, input, select, textarea, .menu-btn, .pestana-btn, .item-simple-titulo, .titulo-tema {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Títulos editoriales */
+.cabecera-editorial h1 {
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 12px !important;
+}

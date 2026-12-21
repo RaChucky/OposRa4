@@ -1,0 +1,883 @@
+:root {
+    interpolate-size: allow-keywords;
+}
+
+/* ==========================================================================
+   1. NAVBAR SUPERIOR FIJO Y ESTABLE
+   ========================================================================== */
+.navbar-superior {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.8); /* Translúcido día por defecto */
+    backdrop-filter: var(--efecto-cristal);
+    -webkit-backdrop-filter: var(--efecto-cristal);
+    border-bottom: 1px solid var(--color-borde);
+    /* Forzamos a la barra superior a estar por encima de la capa oscura */
+    z-index: 1100 !important; 
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Evita que el fondo del navbar transparente absorba el tono del overlay oscuro */
+.navbar-superior:has(.menu-item.activo),
+.navbar-superior:has(.menu-abierto) {
+    background-color: var(--fondo-superficie) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body:not(.modo-claro) .navbar-superior {
+    background-color: rgba(30, 41, 59, 0.75); /* Translúcido noche */
+}
+
+.navbar-contenedor {
+    max-width: 1400px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Ajuste preciso para el logotipo PNG del Gatete */
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    height: 100%;
+    font-weight: 700;
+    font-size: 1.4rem;
+    flex-shrink: 0;     /* Evita que los menús del centro aplasten el logo */
+    color: var(--texto-principal);
+}
+
+/* Ajuste de proporciones para el logotipo del gatete */
+.contenedor-gato-css {
+    width: 42px;                                    /* Ancho exacto del logo */
+    height: 42px;                                   /* Alto exacto del logo */
+    background-image: url('/assets/img/gatete.png'); /* Tu ruta que funciona */
+    background-size: contain;                       /* Ajusta el gato sin deformarlo */
+    background-position: center;                    /* Centra la foto en su caja */
+    background-repeat: no-repeat;                   /* Evita que se duplique */
+    display: block;
+    flex-shrink: 0;                                 /* Asegura que no se aplaste */
+}
+
+.anho-logo {
+    color: var(--color-alerta);
+    transition: color 0.3s ease;
+}
+
+/* Enlaces de Navegación Centrales */
+.navbar-enlaces {
+    display: flex;
+    height: 100%;
+    flex-grow: 1; /* Ocupa el espacio disponible para poder empujar */
+}
+
+@media (min-width: 951px) {
+    .navbar-enlaces {
+        margin-left: 40px; /* ◄ Corregido a 40px para dar aire respecto al logotipo */
+    }
+}
+
+.menu-item {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: var(--texto-principal);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 500; /* ◄ Subido ligeramente a 500 para mejorar legibilidad en tamaño compacto */
+    padding: 0 20px;
+    height: 100%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease;
+}
+
+/* --- NUEVA MECÁNICA DE ENFOQUE SELECTIVO --- */
+@media (min-width: 951px) {
+    /* 1. Al entrar en la zona de menús, atenuamos sutilmente todas las opciones */
+    .navbar-enlaces:hover .menu-btn {
+        opacity: 0.45; /* Baja la intensidad del texto */
+        transition: opacity 0.25s ease;
+    }
+    
+    /* 2. Al mismo tiempo, atenuamos las flechitas indicadoras de los menús no seleccionados */
+    .navbar-enlaces:hover .flecha-indicador {
+        opacity: 0.3;
+        transition: opacity 0.25s ease;
+    }
+
+    /* 3. La opción que tiene el cursor encima se ilumina por completo al 100% */
+    .menu-item:hover .menu-btn {
+        opacity: 1 !important;
+        color: var(--texto-principal) !important; /* Mantiene su color base sin saltar al índigo */
+    }
+    
+    /* 4. La flechita de la opción activa se ilumina y mantiene su opacidad al máximo */
+    .menu-item:hover .flecha-indicador {
+        opacity: 1 !important;
+    }
+}
+
+/* ==========================================================================
+   FLECHAS MINIMALISTAS EN FORMA DE "V"
+   ========================================================================== */
+.flecha-indicador {
+    display: inline-block;
+    width: 5px;                 
+    height: 5px;                
+    border-right: 1.5px solid currentColor; 
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);   
+    margin-left: 4px;           
+    margin-top: -3px;           
+    opacity: 0.7;
+    
+    /* ◄ CLAVE: Forzamos la transición de salida en el estado base para que el 
+       navegador nunca se la salte al perder el foco bruscamente */
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    transform-origin: center center;
+    will-change: transform; /* Informa al navegador para optimizar la aceleración por hardware */
+}
+
+/* Al pasar el cursor por el menú, se ejecuta el giro hacia arriba */
+.menu-item:hover .flecha-indicador {
+    opacity: 1;
+    transform: rotate(-135deg) translateY(-1px); 
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+/* ◄ NUEVO PARCHE DE SEGURIDAD: Fuerza la animación de cierre al perder el hover,
+   evitando que el navegador congele la flecha si pasas el ratón rápido a otra pestaña */
+.menu-item:not(:hover) .flecha-indicador {
+    transform: rotate(45deg);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+/* ==========================================================================
+   2. MECÁNICA GLOBAL DE DESPLEGABLES (CENTRADOS Y ANCHO FIJO v2.0)
+   ========================================================================== */
+.mega-menu-desplegable {
+    position: fixed;             /* Se ancla a la pantalla, libre de la posición del botón */
+    top: 76px;                   /* Cae exactamente donde termina el navbar */
+    left: 50%;                   /* Se mueve al centro horizontal de la ventana */
+    transform: translateX(-50%); /* Centrado perfecto y desfase inicial */
+    
+    /* --- ANCHO FIJO UNIFICADO PARA TODOS LOS MENÚS --- */
+    width: 1350px;               
+    max-width: calc(100vw - 48px); /* Evita que desborde en pantallas muy estrechas */
+    
+    background-color: var(--fondo-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 18px;
+    box-shadow: var(--sombra-mega);
+    opacity: 0;
+    pointer-events: none;       /* Inactivo mientras esté oculto */
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1010;
+}
+
+/* El efecto hover para abrir/cerrar solo se aplica en ordenadores a pantalla completa */
+@media (min-width: 951px) {
+    .menu-item:not(.cerrar-forzado):hover .mega-menu-desplegable,
+    .menu-item:not(.cerrar-forzado).activo .mega-menu-desplegable {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%); /* ◄ Sin translateY para que no haya ningún salto */
+    }
+}
+
+/* --- PUENTE INVISIBLE ANTI-CIERRE --- */
+@media (min-width: 951px) {
+    .mega-menu-desplegable::before {
+        content: '';
+        position: absolute;
+        top: -15px; /* Crea un área sensible hacia arriba */
+        left: 0;
+        width: 100%;
+        height: 15px; /* Cubre perfectamente la brecha de aire */
+        background: transparent; /* Totalmente invisible */
+    }
+}
+
+/* ==========================================================================
+   CAPA DE ATENUACIÓN INTEGRADA (ENFOQUE DE ESCRITORIO URBANO)
+   ========================================================================== */
+.overlay-oscuro {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 900; /* ◄ Por encima de todo el contenido (<main>), pero por debajo del navbar */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+/* Estado encendido manejado por JavaScript */
+.overlay-oscuro.activo {
+    opacity: 1;
+    pointer-events: auto;                  
+}
+
+/* Oscurecimiento profundo exclusivo para el Modo Noche */
+body:not(.modo-claro) .overlay-oscuro {
+    background-color: rgba(2, 6, 23, 0.85);   /* Negro azulado mucho más denso */
+    backdrop-filter: blur(6px);                 /* Un poco más de desenfoque para aislar el menú */
+    -webkit-backdrop-filter: blur(6px);
+}
+
+
+/* ==========================================================================
+   3. DISEÑO ESPECÍFICO DE PANELES UNIFICADOS
+   ========================================================================== */
+.mega-menu-interior {
+    display: flex;
+    width: 100%; /* Ancho generoso y espacioso */
+    padding: 24px;
+}
+
+/* Columna Izquierda: Pestañas de categorías con iconos */
+.mega-menu-pestanas {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 180px;
+    flex-shrink: 0;
+}
+
+/* Línea divisoria central sutil */
+.mega-menu-divisor {
+    width: 1px;
+    background-color: var(--color-borde);
+    margin: 0 24px;
+}
+
+/* Columna Derecha: Rejilla de bloques individuales */
+.mega-menu-contenido {
+    flex-grow: 1;
+    align-content: start;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-borde) transparent;
+}
+
+.pestana-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    color: var(--texto-principal);
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 400;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.25s ease; /* ◄ Limpiada la transición de fondo para no colisionar con la burbuja */
+}
+
+.icono-pestana-img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   INTEGRACIÓN EXCLUSIVA DE LA BURBUJA DESLIZANTE (SÓLO ESCRITORIO > 950px)
+   ========================================================================== */
+@media (min-width: 951px) {
+    .mega-menu-pestanas {
+        position: relative; /* ◄ Clave para anclar las coordenadas absolutas de la burbuja */
+    }
+
+    /* Diseño base de la pastilla elástica de fondo */
+    .burbuja-deslizable {
+        position: absolute;
+        left: 0;
+        top: 0; /* ◄ Obligatorio para que JavaScript calcule desde el punto cero */
+        width: 100%;
+        height: 45px; /* Altura elástica que JS refinará */
+        background-color: var(--fondo-superficie-hover);
+        border-radius: 12px;
+        z-index: 1; /* Se sitúa por detrás del texto del botón */
+        pointer-events: none; /* Invisible para el ratón, no entorpece los clics */
+        transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+        opacity: 0; /* Oculta al arrancar hasta que JS haga la primera lectura */
+    }
+
+    /* Forzamos a que las etiquetas e iconos floten por encima de la burbuja */
+    .pestana-btn {
+        position: relative;
+        z-index: 2; /* Pasa el texto al frente */
+        background: transparent !important; /* ◄ Evitamos pintar fondos individuales */
+    }
+
+    /* Cambios visuales de texto controlado puramente por opacidad, no por fondos rígidos */
+    .pestana-btn:hover, 
+    .pestana-btn.activa {
+        color: var(--texto-principal);
+        background-color: transparent !important; /* ◄ La burbuja hace el trabajo sucio */
+    }
+}
+
+/* Coexistencia táctil: En dispositivos pequeños devolvemos el comportamiento clásico por clics */
+@media (max-width: 950px) {
+    .burbuja-deslizable {
+        display: none !important; /* Destruimos la burbuja en móvil/tablet */
+    }
+    
+    .pestana-btn:hover, 
+    .pestana-btn.activa {
+        color: var(--texto-principal);
+        background-color: var(--fondo-superficie-hover); /* Fondo estático reactivo */
+    }
+}
+
+/* ==========================================================================
+   MECÁNICA DE TRANSICIÓN SUAVE ENTRE PESTAÑAS (EVITA SALTOS BRUSCOS)
+   ========================================================================== */
+.bloque-temas-categoria {
+    display: none;  /* Oculto por defecto */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+/* Animación suave de entrada para los bloques de la derecha */
+@keyframes aparecerBloqueSuave {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.bloque-temas-categoria.activo {
+    animation: aparecerBloqueSuave 0.4s ease-out forwards;
+}
+
+/* Estado activo: Cuando el script inyecta la clase .activo */
+.bloque-temas-categoria.activo {
+    display: grid !important;
+}
+
+/* En la vista móvil mantenemos la misma física pero en una sola columna vertical */
+@media (max-width: 950px) {
+    .bloque-temas-categoria {
+        display: none;                          /* Oculto en móvil */
+        grid-template-columns: 1fr !important;  /* Una sola columna en móvil */
+        gap: 4px !important;
+        width: 100% !important;
+    }
+    .bloque-temas-categoria.activo {
+        display: grid !important;
+    }
+}
+
+/* ==========================================================================
+   ELEMENTOS INDIVIDUALES DE CADA TEMA
+   ========================================================================== */
+.item-enlace-tema {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background-color 0.2s ease; /* ◄ Sincronizado a 0.2s estándar */
+}
+
+/* Cambio sutil de fondo */
+.item-enlace-tema:hover {
+    background-color: var(--fondo-superficie-hover);
+}
+
+/* Etiqueta superior compacta para el número de tema (Estilo Apilado) */
+.etiqueta-numero-tema {
+    font-size: 0.72rem;          /* Tamaño compacto y elegante */
+    font-weight: 600;            /* Negrita para que destaque */
+    text-transform: uppercase;   /* Forzamos mayúsculas para un look más técnico */
+    letter-spacing: 0.06em;      /* Espaciado entre letras premium */
+    color: var(--color-alerta);  /* Ámbar a juego con los ojos del gatete */
+    margin-bottom: 2px;          /* Separación sutil con el título de abajo */
+}
+
+/* Título de la lección limpio */
+.titulo-tema {
+    color: var(--texto-principal);
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+/* Descripción secundaria del contenido */
+.descripcion-tema {
+    color: var(--texto-atenuado);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;       /* Número máximo de líneas visibles */
+    line-clamp: 2;               /* Propiedad estándar moderna */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   MECÁNICA RESPONSIVA PARA EL DESPLEGABLE (ADAPTACIÓN DE COLUMNAS)
+   ========================================================================== */
+
+/* 1. Pantallas medianas (Portátiles pequeños o Tablets en horizontal - menos de 1200px) */
+@media (max-width: 1200px) {
+    .bloque-temas-categoria {
+        grid-template-columns: repeat(2, 1fr); /* Baja automáticamente a 2 columnas */
+    }
+}
+
+/* 2. Pantallas pequeñas (Tablets en vertical o ventanas muy reducidas - menos de 850px) */
+@media (max-width: 850px) {
+    .mega-menu-interior {
+        flex-direction: column; /* Las pestañas de la izquierda se colocan arriba */
+        gap: 16px;
+    }
+    
+    .mega-menu-pestanas {
+        width: 100%; /* Las pestañas ocupan todo el ancho superior */
+        flex-direction: row; /* Se organizan una al lado de la otra de forma fluida */
+        flex-wrap: wrap;
+    }
+    
+    .mega-menu-divisor {
+        display: none; /* Ocultamos la línea vertical porque ya no separa左右 */
+    }
+    
+    .bloque-temas-categoria {
+        grid-template-columns: 1fr; /* Pasa a 1 sola columna para una lectura cómoda */
+    }
+}
+
+/* ==========================================================================
+   4. INTERRUPTOR DE CAMBIO DÍA / NOCHE (VERSION SVG ANIMADA)
+   ========================================================================== */
+.navbar-acciones {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* ◄ Añadido un colchón de separación por si inyectas más botones a la derecha */
+}
+
+.btn-accion-tema {
+    background: transparent;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 30%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--texto-principal);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+                background-color 0.25s ease, 
+                border-color 0.25s ease;
+}
+
+.btn-accion-tema:hover {
+    transform: scale(1.25);
+}
+
+/* Configuración base de los vectores SVG */
+.svg-modo {
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+/* --- MECÁNICA EN MODO CLARO (Por defecto) --- */
+body.modo-claro .svg-sol {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+body.modo-claro .svg-luna {
+    opacity: 0;
+    transform: scale(0.5) rotate(-90deg); /* Oculta y gira la luna */
+}
+
+/* --- MECÁNICA EN MODO OSCURO (Cuando se quita la clase .modo-claro) --- */
+body:not(.modo-claro) .svg-sol {
+    opacity: 0;
+    transform: scale(0.5) rotate(90deg); /* Oculta y gira el sol */
+}
+
+body:not(.modo-claro) .svg-luna {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+/* ==========================================================================
+   ANIMACIÓN INTERACTIVA PARA EL LOGOTIPO DEL GATETE
+   ========================================================================== */
+
+/* 1. Definimos los movimientos de la vibración/balanceo limpios (sin pisar el scale) */
+@keyframes vibrarGatete {
+    0% { transform: scale(1.05) rotate(0deg); }
+    15% { transform: scale(1.05) rotate(-6deg); }
+    30% { transform: scale(1.05) rotate(5deg); }
+    45% { transform: scale(1.05) rotate(-3deg); }
+    60% { transform: scale(1.05) rotate(2deg); }
+    75% { transform: scale(1.05) rotate(-1deg); }
+    100% { transform: scale(1.05) rotate(0deg); }
+}
+
+/* 2. Aplicamos la animación al pasar el ratón por todo el bloque del logo */
+.navbar-logo:hover .contenedor-gato-css {
+    /* Ejecuta la animación en 0.5 segundos con una transición suave */
+    animation: vibrarGatete 0.5s ease-in-out;
+    /* Mantiene un sutil escalado mientras el cursor siga encima */
+    transform: scale(1.05); 
+}
+
+/* Efecto de transición suave para cuando el cursor se retira */
+.contenedor-gato-css {
+    transition: transform 0.25s ease-in-out; /* Sincronizado a 0.25s estándar */
+}
+
+
+/* ==========================================================================
+   5. MECÁNICA RESPONSIVA DEL NAVBAR GLOBAL (HACK MENÚ HAMBURGUESA)
+   ========================================================================== */
+.btn-hamburguesa {
+    display: none !important; /* Totalmente invisible e inactivo en ordenador */
+    background: none;
+    border: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 10px;
+    margin-left: 8px; /* Separación sutil con el botón del sol */
+}
+
+.linea-barra {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--texto-principal);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+}
+
+.item-modo-movil {
+    display: none;
+}
+
+/* Alineación limpia del bloque de la derecha */
+.navbar-acciones {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ==========================================================================
+   6. TRANSFORMACIÓN EN DISPOSITIVOS MÓVILES Y TABLETS (< 950px)
+   ========================================================================== */
+@media (max-width: 950px) {
+    .btn-hamburguesa {
+        display: flex !important; /* Muestra el botón de tres rayas */
+    }
+
+    /* Ocultamos el botón circular flotante del sol en el navbar principal */
+    .btn-accion-tema {
+        display: none !important;
+    }
+
+    /* Panel lateral móvil limpio que sale desde la derecha */
+    .navbar-enlaces {
+        position: fixed;
+        top: 70px;
+        right: -100%; 
+        left: auto;
+        width: 320px;
+        height: calc(100vh - 70px);
+        background-color: var(--fondo-superficie);
+        border-left: 1px solid var(--color-borde);
+        flex-direction: column;
+        padding: 10px 0;
+        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+        display: flex;
+        overflow-y: auto; /* Permite scroll vertical si hay muchas opciones */
+        overscroll-behavior: contain; /* ◄ Evita que se mueva la web de fondo al hacer tope */
+        scrollbar-width: thin;        /* ◄ Estilo fino para Firefox */
+        scrollbar-color: var(--color-borde) transparent;
+    }
+
+    /* ◄ NUEVO: Barra de desplazamiento minimalista para el panel lateral móvil */
+    .navbar-enlaces::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .navbar-enlaces::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .navbar-enlaces::-webkit-scrollbar-thumb {
+        background-color: var(--color-borde);
+        border-radius: 10px;
+    }
+
+    .navbar-enlaces::-webkit-scrollbar-thumb:hover {
+        background-color: var(--texto-atenuado);
+    }
+
+    .navbar-enlaces.menu-abierto {
+        right: 0;
+    }
+
+    .menu-item {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .menu-btn {
+        width: 100%;
+        height: 54px;
+        padding: 0 24px;
+        justify-content: space-between;
+    }
+
+    /* Anulamos por completo el hover del ratón para las flechas en entornos móviles */
+    .menu-item:hover .flecha-indicador {
+        transform: rotate(45deg); /* Se queda fija apuntando hacia abajo */
+    }
+
+    /* La flecha SOLO gira hacia arriba cuando se pulsa y se inyecta la clase .activo con JS */
+    .menu-item.activo .flecha-indicador {
+        opacity: 1;
+        transform: rotate(-135deg) translateY(-1px) !important;
+    }
+
+    /* DISEÑO DEL BOTÓN CIRCULAR DISCRETO EN EL FONDO DEL PANEL MÓVIL */
+    .item-modo-movil {
+        display: flex !important;
+        width: 100%;
+        margin-top: auto;          /* Lo empuja abajo del todo de la lista */
+        padding: 16px 24px;
+        border-top: 1px solid var(--color-borde);
+        justify-content: flex-end; /* Alinea el círculo a la derecha de la barra lateral */
+        background-color: var(--fondo-superficie);
+    }
+
+    .btn-cambio-color-movil {
+        display: flex !important;  
+        position: relative !important;
+        width: 42px !important;    /* Mismas proporciones que en PC */
+        height: 42px !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    
+    /* Lógica interna de los SVG del sol y luna para el botón de la barra móvil */
+    body.modo-claro .btn-cambio-color-movil .svg-sol { opacity: 1; transform: scale(1) rotate(0deg); }
+    body.modo-claro .btn-cambio-color-movil .svg-luna { opacity: 0; transform: scale(0.5) rotate(-90deg); }
+    body:not(.modo-claro) .btn-cambio-color-movil .svg-sol { opacity: 0; transform: scale(0.5) rotate(90deg); }
+    body:not(.modo-claro) .btn-cambio-color-movil .svg-luna { opacity: 1; transform: scale(1) rotate(0deg); }
+
+    /* RESET DEL MEGA MENÚ EN INTERFACES MÓVILES */
+    .mega-menu-desplegable {
+        position: static !important; /* Desactiva el posicionamiento flotante de PC */
+        transform: none !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        max-height: 0; /* Colapsado por defecto */
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+        background-color: var(--fondo-superficie-hover);
+        opacity: 1 !important; /* Forzamos visibilidad controlada por max-height */
+        pointer-events: auto !important;
+    }
+
+    /* Acordeón vertical elástico activado por JavaScript */
+    .menu-item.activo .mega-menu-desplegable {
+        max-height: 2000px; 
+    }
+
+    .mega-menu-interior {
+        flex-direction: column !important; /* Todo en una columna vertical */
+        padding: 12px !important;
+        width: 100% !important;
+    }
+
+    /* Submenús superiores compactos en texto plano (Estilo minimalista) */
+    .mega-menu-pestanas {
+        width: 100% !important;
+        flex-direction: row !important;
+        gap: 16px !important;            /* Separación elegante por aire */
+        overflow-x: hidden;              /* Purgada por completo la barra de scroll */
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+        justify-content: flex-start;     
+        flex-wrap: wrap;                 /* Salto de línea controlado si se acumulan */
+    }
+
+    .mega-menu-pestanas .pestana-btn {
+        background: none !important;     /* Cero cajas rígidas */
+        border: none !important;         
+        border-radius: 0 !important;
+        padding: 4px 0 !important;       
+        font-size: 0.8rem !important;    
+        font-weight: 600;
+        color: var(--texto-atenuado) !important;
+        gap: 6px !important;             
+        transition: color 0.15s ease;
+    }
+
+    .mega-menu-pestanas .pestana-btn.activa {
+        color: var(--texto-principal) !important;
+    }
+
+    .mega-menu-pestanas .icono-pestana-img {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    /* Línea delimitadora horizontal */
+    .mega-menu-contenido {
+        margin-top: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--color-borde);
+        width: 100% !important;
+    }
+
+    /* Comportamiento de las tarjetas de temas individuales en móvil */
+    .bloque-temas-categoria {
+        grid-template-columns: 1fr !important; 
+        gap: 4px !important;
+        width: 100% !important;
+    }
+
+    .item-enlace-tema {
+        padding: 10px 12px !important;
+        border: 1px solid transparent;
+        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item-enlace-tema:hover {
+        background-color: var(--fondo-superficie) !important;
+        border-color: var(--color-borde);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+}
+
+/* Animación precisa de las rayas de la hamburguesa a una "X" (Ubicadas fuera de la media query) */
+.btn-hamburguesa.activo .linea-barra:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.btn-hamburguesa.activo .linea-barra:nth-child(2) { opacity: 0; }
+.btn-hamburguesa.activo .linea-barra:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ==========================================================================
+   7. EFECTO DE INDICADOR DESLIZANTE Y SCROLL INTERNO (ESCRITORIO)
+   ========================================================================== */
+@media (min-width: 951px) {
+    /* --- Reglas que ya tenías de la burbuja --- */
+    .mega-menu-pestanas {
+        position: relative;
+    }
+
+    .burbuja-deslizable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 180px;
+        background-color: var(--fondo-superficie-hover);
+        border-radius: 12px;
+        z-index: 1;
+        pointer-events: none;
+        transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+                    height 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+                    opacity 0.2s ease;
+        opacity: 0;
+    }
+
+    .pestana-btn {
+        position: relative;
+        z-index: 2;
+        background: transparent !important;
+        width: 100%;
+    }
+
+    .pestana-btn:hover, 
+    .pestana-btn.activa {
+        background-color: transparent !important;
+    }
+
+    /* --- ◄ PEGA AQUÍ LAS NUEVAS REGLAS DE ALTURA Y SCROLL --- */
+    .mega-menu-desplegable {
+        height: auto;
+        max-height: calc(100vh - 95px);
+        display: flex;
+        flex-direction: column;
+        transition: height 0.28s cubic-bezier(0.25, 1, 0.5, 1), 
+                    opacity 0.22s ease, 
+                    visibility 0.22s ease;
+    }
+
+    .mega-menu-interior {
+        height: auto;
+        max-height: inherit;
+        overflow: hidden;
+        transition: height 0.28s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .mega-menu-contenido {
+        max-height: calc(100vh - 135px);
+        overflow-y: auto;
+        padding-right: 8px;
+        overscroll-behavior: contain;
+    }
+
+    .mega-menu-contenido::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .mega-menu-contenido::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .mega-menu-contenido::-webkit-scrollbar-thumb {
+        background-color: var(--color-borde);
+        border-radius: 10px;
+    }
+
+    .mega-menu-contenido::-webkit-scrollbar-thumb:hover {
+        background-color: var(--texto-atenuado);
+    }
+}

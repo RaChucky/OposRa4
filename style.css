@@ -1,0 +1,12 @@
+/* ==========================================================================
+   STYLE.CSS - ARQUITECTURA DE ESTILOS CENTRALIZADA
+   ========================================================================== */
+
+@import url('css/base.css');         /* 1. Variables y el reset */
+@import url('css/layout.css');       /* 2. Contenedores principales */
+@import url('css/navbar.css');       /* 3. Barra superior y desplegables */
+@import url('css/componentes.css');  /* 4. Botones y tarjetas */
+
+
+
+
